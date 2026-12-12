@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1E2226">
+<title>برنامج التمارين — المبتدئين (مع دليل الحركة والعضلات)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F3EF;
+  --card: #FFFFFF;
+  --ink: #1E2226;
+  --mute: #525B64;
+  --line: #DCD9D0;
+  --acc: #8F5A1F;
+  --acc-ink: #FFFFFF;
+  --steel: #525B64;
+  --done: #ECE8DF;
+  --done-border: #B87D3B;
+  --pill-bg: #E8E6DF;
+  --banner-bg: #EAE6DC;
+  --stage-bg: #1E2226;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E2226;
+    --card: #262B30;
+    --ink: #F4F3EF;
+    --mute: #A4ADB6;
+    --line: #363D44;
+    --acc: #B87D3B;
+    --acc-ink: #1E2226;
+    --steel: #525B64;
+    --done: #2E2B26;
+    --done-border: #B87D3B;
+    --pill-bg: #2D3339;
+    --banner-bg: #2A2F35;
+    --stage-bg: #181B1E;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E2226;
+  --card: #262B30;
+  --ink: #F4F3EF;
+  --mute: #A4ADB6;
+  --line: #363D44;
+  --acc: #B87D3B;
+  --acc-ink: #1E2226;
+  --steel: #525B64;
+  --done: #2E2B26;
+  --done-border: #B87D3B;
+  --pill-bg: #2D3339;
+  --banner-bg: #2A2F35;
+  --stage-bg: #181B1E;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Tajawal", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+header {
+  background: #1E2226;
+  color: #F4F3EF;
+  padding: 20px 16px 18px;
+  border-bottom: 3px solid var(--acc);
+}
+.header-inner {
+  max-width: 640px;
+  margin: auto;
+}
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.theme-btn {
+  border: 1px solid #525B64;
+  background: #262B30;
+  color: #F4F3EF;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sub {
+  color: #C5CCD3;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #F4F3EF;
+}
+.bar {
+  height: 8px;
+  background: #363D44;
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--acc);
+  transition: width 0.25s ease;
+}
+.ss {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.ss button {
+  border: 1px solid #525B64;
+  background: #262B30;
+  color: #F4F3EF;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ss button.on {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  max-width: 640px;
+  margin: auto;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 5;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tabs button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tabs button.on {
+  background: var(--steel);
+  color: #FFFFFF;
+  border-color: var(--steel);
+}
+main {
+  max-width: 640px;
+  margin: auto;
+  padding: 12px 16px 48px;
+}
+.guide-card {
+  background: var(--banner-bg);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--acc);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+.guide-title {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.guide-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  color: var(--mute);
+}
+.guide-list li {
+  margin-bottom: 4px;
+}
+.guide-list strong {
+  color: var(--ink);
+}
+h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 20px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+h2 small {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 700;
+  background: var(--pill-bg);
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+.ex {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--steel);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ex.ok {
+  background: var(--done);
+  border-color: var(--done-border);
+  border-inline-start-color: var(--acc);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+.badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.order-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--pill-bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.eq-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc);
+  background: var(--pill-bg);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.nm-ar {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.nm-en {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  margin-top: 2px;
+  direction: ltr;
+  text-align: right;
+}
+.cap {
+  color: var(--mute);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.reps {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--steel);
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.demo-toggle {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.demo-toggle.active {
+  background: var(--steel);
+  color: #FFFFFF;
+  border-color: var(--steel);
+}
+.demo-panel {
+  margin-top: 10px;
+  background: var(--stage-bg);
+  border: 1px solid #363D44;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 440px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.motion-box {
+  position: relative;
+  background: #1E2226;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-inline-end: 1px solid #363D44;
+}
+.motion-box svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+}
+.phase-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(30, 34, 38, 0.88);
+  border: 1px solid #525B64;
+  color: #F4F3EF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.anatomy-box {
+  background: #23282D;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.anatomy-box svg {
+  width: 100%;
+  max-width: 145px;
+  height: auto;
+  display: block;
+}
+.muscle-footer {
+  background: #262B30;
+  border-top: 1px solid #363D44;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12.5px;
+  color: #F4F3EF;
+}
+.m-chip-p {
+  background: #8F5A1F;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.m-chip-s {
+  background: #363D44;
+  color: #DCE1E6;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  flex-wrap: wrap;
+}
+.set {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--steel);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.set.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
+}
+.kg-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.kg-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.kg {
+  width: 82px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px;
+  font-family: "Inter", "Tajawal", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.rst {
+  margin-top: 24px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--mute);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.rst:active {
+  background: var(--pill-bg);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Smooth 3.2s looping exercise animations */
+@keyframes legPressAnim {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-34px); }
+}
+@keyframes chestPressAnim {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-28px); }
+}
+@keyframes latPullAnim {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(42px); }
+}
+@keyframes legCurlAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(52deg); }
+}
+@keyframes shoulderPressAnim {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-34px); }
+}
+@keyframes revFlyAnim {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.45); }
+}
+@keyframes bicepCurlAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-68deg); }
+}
+@keyframes triPushAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(58deg); }
+}
+@keyframes calfAnim {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes hackSquatAnim {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(-16px, 24px); }
+}
+@keyframes rowPullAnim {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(28px); }
+}
+@keyframes pecFlyAnim {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.35); }
+}
+@keyframes legExtAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-58deg); }
+}
+@keyframes latRaiseAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-52deg); }
+}
+@keyframes hipAbdAnim {
+  0%, 100% { transform: scaleX(0.55); }
+  50% { transform: scaleX(1.05); }
+}
+@keyframes hipAddAnim {
+  0%, 100% { transform: scaleX(1.05); }
+  50% { transform: scaleX(0.55); }
+}
+@keyframes crunchAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-24deg); }
+}
+@keyframes inclinePressAnim {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(-20px, -22px); }
+}
+@keyframes facePullAnim {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(30px); }
+}
+@keyframes overheadTriAnim {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-55deg); }
+}
+@keyframes pulseMuscle {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.anim-legpress { animation: legPressAnim 3s ease-in-out infinite; }
+.anim-chestpress { animation: chestPressAnim 3s ease-in-out infinite; }
+.anim-latpull { animation: latPullAnim 3s ease-in-out infinite; }
+.anim-legcurl { transform-origin: 122px 112px; animation: legCurlAnim 3s ease-in-out infinite; }
+.anim-shoulderpress { animation: shoulderPressAnim 3s ease-in-out infinite; }
+.anim-revfly { transform-origin: 120px 80px; animation: revFlyAnim 3s ease-in-out infinite; }
+.anim-bicep { transform-origin: 118px 96px; animation: bicepCurlAnim 3s ease-in-out infinite; }
+.anim-tripush { transform-origin: 112px 74px; animation: triPushAnim 3s ease-in-out infinite; }
+.anim-calf { animation: calfAnim 2.6s ease-in-out infinite; }
+.anim-hacksquat { animation: hackSquatAnim 3.2s ease-in-out infinite; }
+.anim-row { animation: rowPullAnim 3s ease-in-out infinite; }
+.anim-pecfly { transform-origin: 120px 80px; animation: pecFlyAnim 3s ease-in-out infinite; }
+.anim-legext { transform-origin: 124px 108px; animation: legExtAnim 3s ease-in-out infinite; }
+.anim-latraise { transform-origin: 102px 66px; animation: latRaiseAnim 3s ease-in-out infinite; }
+.anim-hipabd { transform-origin: 120px 105px; animation: hipAbdAnim 3s ease-in-out infinite; }
+.anim-hipadd { transform-origin: 120px 105px; animation: hipAddAnim 3s ease-in-out infinite; }
+.anim-crunch { transform-origin: 116px 108px; animation: crunchAnim 3s ease-in-out infinite; }
+.anim-incline { animation: inclinePressAnim 3s ease-in-out infinite; }
+.anim-facepull { animation: facePullAnim 3s ease-in-out infinite; }
+.anim-ohtri { transform-origin: 118px 66px; animation: overheadTriAnim 3s ease-in-out infinite; }
+.m-active { animation: pulseMuscle 2.2s ease-in-out infinite; }
+.motion-gif { width: 100%; max-width: 260px; height: auto; display: block; border-radius: 8px; background: #fff; }
+.demo-toggle { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="anim-"], .m-active { animation: none !important; }
+}
+.sets { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.set-line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.set-lbl { flex: 1; font-size: 14px; font-weight: 700; }
+.motion-gif { max-width: 300px; }
+
+.motion-pair {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8px;
+  width: 100%;
+  align-items: stretch;
+}
+.motion-slot {
+  position: relative;
+  background: #14171A;
+  border: 1px solid #363D44;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.motion-slot svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+.slot-lbl {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C5CCD3;
+  text-align: center;
+}
+.yt-shorts-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 110px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: #1E2226;
+  border: 1px solid #363D44;
+  color: #F4F3EF;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.yt-shorts-btn:hover,
+.yt-shorts-btn:focus-visible {
+  border-color: #FF0033;
+  background: #262B30;
+  transform: translateY(-1px);
+}
+.yt-icon {
+  width: 44px;
+  height: 32px;
+  display: block;
+  flex-shrink: 0;
+}
+.yt-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+.yt-sub {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #C5CCD3;
+}
+
+.unit-btn {
+  min-width: 52px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.unit-btn.lbs {
+  background: var(--steel);
+  color: #FFFFFF;
+  border-color: var(--steel);
+}
+
+.reps-in {
+  width: 62px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px;
+  font-family: "Inter", "Tajawal", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.set-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.add-set-btn {
+  border: 1px dashed var(--steel);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.save-btn {
+  border: none;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.save-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.save-status.ok {
+  color: var(--acc);
+}
+.hdr-save {
+  font-size: 12px;
+  font-weight: 700;
+  color: #C5CCD3;
+  margin-top: 6px;
+}
+
+.unit-seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.unit-seg button {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.unit-seg button.on {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+.machine-unit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.sets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.set-col {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+.set-col.on {
+  border-color: var(--acc);
+  background: var(--done);
+}
+.set-col-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 6px;
+  border: 2px solid var(--steel);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.set-col-btn.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
+}
+.set-col input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-family: "Inter", "Tajawal", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.set-col-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>برنامج التمارين — أجهزة</h1>
+      <button class="theme-btn" id="themeBtn" type="button">المظهر</button>
+    </div>
+    <div class="sub">جسم كامل للمبتدئين (٣ أيام غير متتالية أسبوعياً) — مزود برسوم متحركة للحركة وخريطة العضلات المستهدفة لكل تمرين.</div>
+    <div class="ss" id="sess"></div>
+    <div class="prog-row">
+      <span>تقدّم الجلسة</span>
+      <span id="prog">٠ من ٠ مجموعة</span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="hdr-save" id="hdrSave">✓ الحفظ التلقائي على الجهاز مفعّل</div>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<script>
+var SESSIONS = {
+  A: [
+    {
+      g: "١. الأرجل (المركب الأساسي)",
+      eq: "جهاز دفع الأرجل",
+      nm: "دفع الأرجل بالماكينة\nSeated Leg Press",
+      cap: "ضع القدمين بعرض الكتفين، ادفع المنصة دون قفل الركبتين بالكامل، وأبقِ أسفل الظهر ملتصقاً بالمقعد.",
+      reps: "10–12",
+      anim: "legpress",
+      view: "front",
+      primary: ["quads"],
+      secondary: ["glutes", "hamstrings"],
+      primaryLabel: "الفخذ الأمامي (Quads)",
+      secondaryLabel: "الأرداف والفخذ الخلفي"
+    },
+    {
+      g: "٢. الصدر",
+      eq: "ماكينة الصدر",
+      nm: "ضغط الصدر بالماكينة\nSeated Chest Press Machine",
+      cap: "اضبط المقعد بحيث تكون المقابض بمحاذاة منتصف الصدر، وادفع بتحكم مع تثبيت الكتفين للخلف.",
+      reps: "10–12",
+      anim: "chestpress",
+      view: "front",
+      primary: ["chest"],
+      secondary: ["front_delts", "triceps"],
+      primaryLabel: "عضلات الصدر (Chest)",
+      secondaryLabel: "الكتف الأمامي والترايسبس"
+    },
+    {
+      g: "٣. الظهر (سحب عمودي)",
+      eq: "جهاز السحب",
+      nm: "سحب علوي بقبضة واسعة\nLat Pulldown",
+      cap: "اسحب البار نحو أعلى الصدر مع خفض الكتفين وتقريب لوحي الكتف دون تأرجح الجذع.",
+      reps: "10–12",
+      anim: "latpull",
+      view: "back",
+      primary: ["lats", "upper_back"],
+      secondary: ["biceps", "rear_delts"],
+      primaryLabel: "العضلة الظهرية العريضة (Lats)",
+      secondaryLabel: "البايسبس وأعلى الظهر"
+    },
+    {
+      g: "٤. الفخذ الخلفي",
+      eq: "ماكينة الأرجل",
+      nm: "ثني الأرجل جالساً\nSeated Leg Curl",
+      cap: "اثنِ الركبتين واسحب الوسادة للأسفل بتحكم ثم عد ببطء دون رفع الفخذين عن المقعد.",
+      reps: "12–15",
+      anim: "legcurl",
+      view: "back",
+      primary: ["hamstrings"],
+      secondary: ["calves"],
+      primaryLabel: "الفخذ الخلفي (Hamstrings)",
+      secondaryLabel: "عضلة السمانة"
+    },
+    {
+      g: "٥. الأكتاف",
+      eq: "ماكينة الأكتاف",
+      nm: "ضغط الأكتاف بالماكينة\nSeated Shoulder Press Machine",
+      cap: "أسند ظهرك بالكامل للمقعد وادفع للأعلى بسلاسة دون تقويس أسفل الظهر.",
+      reps: "10–12",
+      anim: "shoulderpress",
+      view: "front",
+      primary: ["front_delts", "side_delts"],
+      secondary: ["triceps", "traps"],
+      primaryLabel: "الكتف الأمامي والجانبي (Delts)",
+      secondaryLabel: "الترايسبس وأعلى الظهر"
+    },
+    {
+      g: "٦. أعلى الظهر والأكتاف الخلفية",
+      eq: "ماكينة الفراشة العكسية",
+      nm: "تفتيح خلفي بالماكينة\nReverse Pec-Deck Fly",
+      cap: "افتح الذراعين للخلف بمستوى الكتف لتقوية الكتف الخلفي وتحسين استقامة القوام.",
+      reps: "12–15",
+      anim: "revfly",
+      view: "back",
+      primary: ["rear_delts", "upper_back"],
+      secondary: ["traps"],
+      primaryLabel: "الكتف الخلفي وأعلى الظهر",
+      secondaryLabel: "الترابيس الوسطى"
+    },
+    {
+      g: "٧. البايسبس",
+      eq: "ماكينة أو كيبل",
+      nm: "ثني البايسبس بالماكينة\nMachine Biceps Curl",
+      cap: "ثبّت المرفقين على الوسادة واثنِ الذراعين بتحكم كامل مع نزول بطيء.",
+      reps: "12–15",
+      anim: "bicep",
+      view: "front",
+      primary: ["biceps"],
+      secondary: ["forearms"],
+      primaryLabel: "عضلة البايسبس (Biceps)",
+      secondaryLabel: "عضلات الساعد"
+    },
+    {
+      g: "٨. الترايسبس",
+      eq: "كيبل علوي",
+      nm: "ضغط الترايسبس بالحبل\nCable Rope Pushdown",
+      cap: "ثبّت المرفقين بجانب الجذع وادفع الحبل للأسفل مع فتح الطرفين في النهاية.",
+      reps: "12–15",
+      anim: "tripush",
+      view: "back",
+      primary: ["triceps"],
+      secondary: ["rear_delts"],
+      primaryLabel: "عضلة الترايسبس (Triceps)",
+      secondaryLabel: "ثبات الكتف"
+    },
+    {
+      g: "٩. السمانة والبطن",
+      eq: "ماكينة",
+      nm: "سمانة جالس أو على جهاز الدفع\nSeated / Leg Press Calf Raise",
+      cap: "ارفع الكعبين لأقصى مدى واثبت ثانية في الأعلى ثم انزل ببطء لتمديد السمانة.",
+      reps: "12–20",
+      anim: "calf",
+      view: "back",
+      primary: ["calves"],
+      secondary: ["hamstrings"],
+      primaryLabel: "عضلة السمانة (Calves)",
+      secondaryLabel: "أسفل الساق"
+    }
+  ],
+  B: [
+    {
+      g: "١. الأرجل (المركب الأساسي)",
+      eq: "ماكينة الهاك سكوات",
+      nm: "هاك سكوات أو دفع أرجل مرتفع\nHack Squat Machine",
+      cap: "أسند الظهر والكتفين بإحكام وانزل بمدى حركة مريح للركبتين ثم ادفع للأعلى بثبات.",
+      reps: "10–12",
+      anim: "hacksquat",
+      view: "front",
+      primary: ["quads", "glutes"],
+      secondary: ["hamstrings", "calves"],
+      primaryLabel: "الفخذ الأمامي والأرداف",
+      secondaryLabel: "الفخذ الخلفي والسمانة"
+    },
+    {
+      g: "٢. الظهر (سحب أفقي)",
+      eq: "ماكينة التجديف",
+      nm: "تجديف جالس مسنود الصدر\nChest-Supported Row Machine",
+      cap: "أسند صدرك على الوسادة لحماية أسفل الظهر واسحب المقابض للخلف مع عصر لوحي الكتف.",
+      reps: "10–12",
+      anim: "row",
+      view: "back",
+      primary: ["upper_back", "lats"],
+      secondary: ["rear_delts", "biceps"],
+      primaryLabel: "منتصف الظهر واللاتس",
+      secondaryLabel: "الكتف الخلفي والبايسبس"
+    },
+    {
+      g: "٣. الصدر",
+      eq: "ماكينة الفراشة",
+      nm: "تفتيح الصدر بالماكينة\nPec-Deck Chest Fly",
+      cap: "حافظ على انحناء خفيف وثابت في المرفقين واجمع الذراعين أمام الصدر بتحكم.",
+      reps: "12–15",
+      anim: "pecfly",
+      view: "front",
+      primary: ["chest"],
+      secondary: ["front_delts"],
+      primaryLabel: "عضلات الصدر (Pectorals)",
+      secondaryLabel: "الكتف الأمامي"
+    },
+    {
+      g: "٤. الفخذ الأمامي",
+      eq: "ماكينة الأرجل",
+      nm: "تمديد الأرجل جالساً\nLeg Extension Machine",
+      cap: "مدّد الركبتين للأعلى بسلاسة واثبت لحظة في القمة ثم انزل ببطء دون ارتداد.",
+      reps: "12–15",
+      anim: "legext",
+      view: "front",
+      primary: ["quads"],
+      secondary: [],
+      primaryLabel: "الفخذ الأمامي (Quadriceps)",
+      secondaryLabel: "عزل كامل للركبة"
+    },
+    {
+      g: "٥. الأكتاف الجانبية",
+      eq: "ماكينة الرفرفة",
+      nm: "رفرفة جانبية بالماكينة\nMachine Lateral Raise",
+      cap: "ارفع المرفقين للجانب حتى مستوى الكتف دون رفع الرقبة أو التمايل.",
+      reps: "12–15",
+      anim: "latraise",
+      view: "front",
+      primary: ["side_delts"],
+      secondary: ["traps"],
+      primaryLabel: "الكتف الجانبي (Lateral Deltoid)",
+      secondaryLabel: "الترابيس العلوية"
+    },
+    {
+      g: "٦. الأرداف والورك",
+      eq: "ماكينة المبعاد",
+      nm: "تبعيد الورك جالساً\nSeated Hip Abduction Machine",
+      cap: "اجلس باستقامة وادفع الوسادتين للخارج لتقوية عضلات الورك الجانبية واستقرار الركبة.",
+      reps: "12–15",
+      anim: "hipabd",
+      view: "back",
+      primary: ["glutes"],
+      secondary: ["adductors"],
+      primaryLabel: "الأرداف الجانبية (Glute Medius)",
+      secondaryLabel: "مثبتات الحوض"
+    },
+    {
+      g: "٧. الترايسبس",
+      eq: "ماكينة الترايسبس",
+      nm: "ضغط الترايسبس جالساً\nSeated Triceps Dip Machine",
+      cap: "أبقِ الكتفين منخفضين بعيداً عن الأذنين وادفع المقابض للأسفل بتحكم.",
+      reps: "12–15",
+      anim: "tripush",
+      view: "back",
+      primary: ["triceps"],
+      secondary: ["chest", "front_delts"],
+      primaryLabel: "عضلة الترايسبس (Triceps)",
+      secondaryLabel: "أسفل الصدر"
+    },
+    {
+      g: "٨. البايسبس",
+      eq: "كيبل سفلي",
+      nm: "ثني مطرقة بالكيبل (حبل)\nCable Hammer Curl",
+      cap: "امسك الحبل بقبضة محايدة واثنِ المرفقين دون تحريك الكتفين للأمام.",
+      reps: "12–15",
+      anim: "bicep",
+      view: "front",
+      primary: ["biceps", "forearms"],
+      secondary: [],
+      primaryLabel: "البايسبس والساعد (Brachioradialis)",
+      secondaryLabel: "عضلة العضد"
+    },
+    {
+      g: "٩. البطن والجذع",
+      eq: "ماكينة البطن",
+      nm: "كرنش بالماكينة جالساً\nSeated Ab Crunch Machine",
+      cap: "اثنِ الجذع للأمام بتحكم وزفير عند الانقباض دون سحب الرقبة باليدين.",
+      reps: "12–15",
+      anim: "crunch",
+      view: "front",
+      primary: ["abs"],
+      secondary: ["quads"],
+      primaryLabel: "عضلات البطن (Rectus Abdominis)",
+      secondaryLabel: "عضلات الجذع العميقة"
+    }
+  ],
+  C: [
+    {
+      g: "١. الأرجل والأرداف",
+      eq: "جهاز دفع الأرجل",
+      nm: "دفع أرجل بوضع قدم مرتفع\nHigh-Foot Placement Leg Press",
+      cap: "ضع القدمين في أعلى المنصة لاستهداف الأرداف والفخذ الخلفي مع تقليل الضغط على الركبة.",
+      reps: "10–12",
+      anim: "legpress",
+      view: "back",
+      primary: ["glutes", "hamstrings"],
+      secondary: ["quads"],
+      primaryLabel: "الأرداف والفخذ الخلفي",
+      secondaryLabel: "الفخذ الأمامي"
+    },
+    {
+      g: "٢. الصدر العلوي",
+      eq: "ماكينة الصدر المائل",
+      nm: "ضغط صدر مائل بالماكينة\nIncline Chest Press Machine",
+      cap: "ادفع المقابض للأعلى وللأمام بزاوية مائلة مع تثبيت الظهر على المقعد.",
+      reps: "10–12",
+      anim: "incline",
+      view: "front",
+      primary: ["chest", "front_delts"],
+      secondary: ["triceps"],
+      primaryLabel: "أعلى الصدر والكتف الأمامي",
+      secondaryLabel: "الترايسبس"
+    },
+    {
+      g: "٣. الظهر (سحب بقبضة محايدة)",
+      eq: "جهاز السحب",
+      nm: "سحب علوي بقبضة ضيقة محايدة\nClose-Grip Neutral Lat Pulldown",
+      cap: "اسحب المقبض الضيق نحو أعلى الصدر مع إبقاء الصدر مرفوعاً والمرفقين للأسفل.",
+      reps: "10–12",
+      anim: "latpull",
+      view: "back",
+      primary: ["lats"],
+      secondary: ["biceps", "upper_back"],
+      primaryLabel: "أسفل ومنتصف اللاتس (Lats)",
+      secondaryLabel: "البايسبس ومنتصف الظهر"
+    },
+    {
+      g: "٤. الفخذ الخلفي",
+      eq: "ماكينة الأرجل",
+      nm: "ثني الأرجل مستلقياً أو جالساً\nLying / Seated Leg Curl",
+      cap: "اسحب الكعبين نحو الأرداف بتحكم تام مع إبقاء الورك ثابتاً على المقعد.",
+      reps: "12–15",
+      anim: "legcurl",
+      view: "back",
+      primary: ["hamstrings"],
+      secondary: ["calves"],
+      primaryLabel: "الفخذ الخلفي (Hamstrings)",
+      secondaryLabel: "السمانة"
+    },
+    {
+      g: "٥. الأكتاف الخلفية والعلوية",
+      eq: "كيبل",
+      nm: "سحب للوجه بالحبل\nCable Face Pull",
+      cap: "اسحب الحبل نحو الجبهة مع تدوير اليدين للخارج وتقريب لوحي الكتف لصحة الكتف.",
+      reps: "12–15",
+      anim: "facepull",
+      view: "back",
+      primary: ["rear_delts", "upper_back"],
+      secondary: ["traps"],
+      primaryLabel: "الكتف الخلفي وأعلى الظهر",
+      secondaryLabel: "مدوّرات الكتف"
+    },
+    {
+      g: "٦. الفخذ الداخلي",
+      eq: "ماكينة المقرب",
+      nm: "تقريب الورك جالساً\nSeated Hip Adduction Machine",
+      cap: "ضمّ الفخذين للداخل بسلاسة دون اندفاع لتقوية العضلات الضامة ودعم مفصل الورك.",
+      reps: "12–15",
+      anim: "hipadd",
+      view: "front",
+      primary: ["adductors"],
+      secondary: ["glutes"],
+      primaryLabel: "عضلات الفخذ الداخلية (Adductors)",
+      secondaryLabel: "مثبتات الورك"
+    },
+    {
+      g: "٧. البايسبس",
+      eq: "ماكينة أو كيبل",
+      nm: "ثني البايسبس بمسطرة الكيبل\nCable Bar Biceps Curl",
+      cap: "ثبّت المرفقين بجانب الجسم وارفع المسطرة بتحكم مع إنزالها ببطء خلال ثانيتين.",
+      reps: "12–15",
+      anim: "bicep",
+      view: "front",
+      primary: ["biceps"],
+      secondary: ["forearms"],
+      primaryLabel: "عضلة البايسبس (Biceps)",
+      secondaryLabel: "الساعد"
+    },
+    {
+      g: "٨. الترايسبس",
+      eq: "كيبل",
+      nm: "مدّ الترايسبس بالحبل للأمام\nCable Overhead Rope Extension",
+      cap: "مل قليلاً للأمام ومدّد الذراعين بتحكم مع ثبات المرفقين.",
+      reps: "12–15",
+      anim: "ohtri",
+      view: "back",
+      primary: ["triceps"],
+      secondary: [],
+      primaryLabel: "الرأس الطويل للترايسبس (Triceps)",
+      secondaryLabel: "عزل الذراع"
+    },
+    {
+      g: "٩. السمانة والبطن",
+      eq: "ماكينة / جهاز",
+      nm: "سمانة جالس + بلانك مائل\nSeated Calf Raise & Incline Plank",
+      cap: "٣ مجموعات سمانة (١٢–٢٠ تكراراً) يليها ثبات بلانك على مقعد مرتفع لمدة ٢٠–٣٠ ثانية.",
+      reps: "12–20",
+      anim: "calf",
+      view: "back",
+      primary: ["calves", "abs"],
+      secondary: [],
+      primaryLabel: "السمانة وعضلات الجذع (Calves & Core)",
+      secondaryLabel: "ثبات الجذع"
+    }
+  ]
+};
+
+function buildAnatomySVG(view, primary, secondary) {
+  function cls(m) {
+    if (primary.indexOf(m) !== -1) return 'fill="#B87D3B" class="m-active"';
+    if (secondary.indexOf(m) !== -1) return 'fill="#7D6242" opacity="0.85"';
+    return 'fill="#3B424A"';
+  }
+  var label = view === "front" ? "واجهة أمامية" : "واجهة خلفية";
+  var bodyBase = '<g stroke="#525B64" stroke-width="1">' +
+    '<circle cx="60" cy="18" r="10" fill="#3B424A"/>' +
+    '<rect x="55" y="28" width="10" height="7" rx="2" fill="#3B424A"/>' +
+    '<path d="M40,36 L80,36 L75,92 L45,92 Z" fill="#2E343B"/>' +
+    '<rect x="27" y="40" width="10" height="46" rx="5" fill="#2E343B"/>' +
+    '<rect x="83" y="40" width="10" height="46" rx="5" fill="#2E343B"/>' +
+    '<rect x="44" y="92" width="14" height="64" rx="6" fill="#2E343B"/>' +
+    '<rect x="62" y="92" width="14" height="64" rx="6" fill="#2E343B"/>' +
+  '</g>';
+
+  var muscles = "";
+  if (view === "front") {
+    muscles =
+      // Traps
+      '<path d="M46,35 L55,31 L65,31 L74,35 Z" ' + cls("traps") + '/>' +
+      // Front & Side Delts
+      '<ellipse cx="36" cy="42" rx="6" ry="8" ' + cls("front_delts") + '/>' +
+      '<ellipse cx="84" cy="42" rx="6" ry="8" ' + cls("front_delts") + '/>' +
+      '<ellipse cx="33" cy="44" rx="3.5" ry="7" ' + cls("side_delts") + '/>' +
+      '<ellipse cx="87" cy="44" rx="3.5" ry="7" ' + cls("side_delts") + '/>' +
+      // Chest
+      '<path d="M42,39 Q59,39 59,54 Q45,56 42,48 Z" ' + cls("chest") + '/>' +
+      '<path d="M78,39 Q61,39 61,54 Q75,56 78,48 Z" ' + cls("chest") + '/>' +
+      // Biceps
+      '<ellipse cx="32" cy="58" rx="4" ry="9" ' + cls("biceps") + '/>' +
+      '<ellipse cx="88" cy="58" rx="4" ry="9" ' + cls("biceps") + '/>' +
+      // Forearms
+      '<ellipse cx="31" cy="75" rx="3.5" ry="9" ' + cls("forearms") + '/>' +
+      '<ellipse cx="89" cy="75" rx="3.5" ry="9" ' + cls("forearms") + '/>' +
+      // Abs
+      '<rect x="51" y="56" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
+      '<rect x="61" y="56" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
+      '<rect x="51" y="65" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
+      '<rect x="61" y="65" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
+      '<rect x="51" y="74" width="8" height="8" rx="1.5" ' + cls("abs") + '/>' +
+      '<rect x="61" y="74" width="8" height="8" rx="1.5" ' + cls("abs") + '/>' +
+      // Adductors
+      '<path d="M55,94 L59,94 L58,118 L54,114 Z" ' + cls("adductors") + '/>' +
+      '<path d="M65,94 L61,94 L62,118 L66,114 Z" ' + cls("adductors") + '/>' +
+      // Quads
+      '<ellipse cx="49" cy="108" rx="5.5" ry="15" ' + cls("quads") + '/>' +
+      '<ellipse cx="71" cy="108" rx="5.5" ry="15" ' + cls("quads") + '/>' +
+      // Calves front
+      '<ellipse cx="49" cy="138" rx="4" ry="11" ' + cls("calves") + '/>' +
+      '<ellipse cx="71" cy="138" rx="4" ry="11" ' + cls("calves") + '/>';
+  } else {
+    muscles =
+      // Traps & Upper Back
+      '<path d="M46,35 L60,30 L74,35 L66,54 L54,54 Z" ' + cls("traps") + '/>' +
+      '<rect x="47" y="42" width="26" height="16" rx="4" ' + cls("upper_back") + '/>' +
+      // Rear Delts
+      '<ellipse cx="36" cy="42" rx="6" ry="7" ' + cls("rear_delts") + '/>' +
+      '<ellipse cx="84" cy="42" rx="6" ry="7" ' + cls("rear_delts") + '/>' +
+      // Lats
+      '<path d="M42,48 L54,54 L52,78 L44,72 Z" ' + cls("lats") + '/>' +
+      '<path d="M78,48 L66,54 L68,78 L76,72 Z" ' + cls("lats") + '/>' +
+      // Triceps
+      '<ellipse cx="32" cy="58" rx="4.2" ry="9.5" ' + cls("triceps") + '/>' +
+      '<ellipse cx="88" cy="58" rx="4.2" ry="9.5" ' + cls("triceps") + '/>' +
+      // Glutes
+      '<ellipse cx="52" cy="91" rx="7.5" ry="8" ' + cls("glutes") + '/>' +
+      '<ellipse cx="68" cy="91" rx="7.5" ry="8" ' + cls("glutes") + '/>' +
+      // Hamstrings
+      '<ellipse cx="50" cy="111" rx="5.5" ry="13" ' + cls("hamstrings") + '/>' +
+      '<ellipse cx="70" cy="111" rx="5.5" ry="13" ' + cls("hamstrings") + '/>' +
+      // Calves
+      '<ellipse cx="50" cy="137" rx="4.8" ry="11" ' + cls("calves") + '/>' +
+      '<ellipse cx="70" cy="137" rx="4.8" ry="11" ' + cls("calves") + '/>';
+  }
+
+  return '<svg viewBox="0 0 120 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة العضلات">' +
+    bodyBase + muscles +
+    '<text x="60" y="167" text-anchor="middle" fill="#A4ADB6" font-size="9.5" font-family="Tajawal,sans-serif" font-weight="700">' + label + '</text>' +
+  '</svg>';
+}
+
+function buildMotionSVG(type) {
+  var frame = '<rect x="6" y="6" width="228" height="148" rx="8" fill="#181B1E" stroke="#363D44"/>' +
+              '<line x1="18" y1="142" x2="222" y2="142" stroke="#363D44" stroke-width="2"/>';
+  var inner = "";
+
+  if (type === "legpress") {
+    inner =
+      // Machine frame & angled sled track
+      '<path d="M135,142 L135,105 L182,126 L182,142" fill="none" stroke="#525B64" stroke-width="4"/>' +
+      '<line x1="115" y1="118" x2="42" y2="66" stroke="#525B64" stroke-width="3" stroke-dasharray="4 3"/>' +
+      // Seated Athlete (static torso on backrest)
+      '<path d="M176,120 L152,86" stroke="#8C96A0" stroke-width="7" stroke-linecap="round"/>' +
+      '<circle cx="147" cy="74" r="8" fill="#F4F3EF"/>' +
+      '<path d="M150,86 L124,118" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      // Moving footplate + legs
+      '<g class="anim-legpress">' +
+        '<line x1="88" y1="68" x2="72" y2="104" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M124,118 L104,96 L80,86" fill="none" stroke="#B87D3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M62,86 L46,86 M52,81 L46,86 L52,91" stroke="#B87D3B" stroke-width="2" fill="none"/>' +
+      '</g>';
+  } else if (type === "chestpress") {
+    inner =
+      // Machine backrest & stack
+      '<rect x="150" y="54" width="8" height="88" rx="3" fill="#525B64"/>' +
+      '<rect x="130" y="106" width="32" height="7" rx="3" fill="#525B64"/>' +
+      // Seated figure
+      '<circle cx="138" cy="48" r="8" fill="#F4F3EF"/>' +
+      '<line x1="140" y1="60" x2="140" y2="104" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M140,104 L112,104 L112,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      // Moving press arm
+      '<g class="anim-chestpress">' +
+        '<line x1="115" y1="54" x2="115" y2="86" stroke="#B87D3B" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M140,66 L126,74 L115,68" fill="none" stroke="#B87D3B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M104,68 L88,68 M94,63 L88,68 L94,73" stroke="#B87D3B" stroke-width="2" fill="none"/>' +
+      '</g>';
+  } else if (type === "latpull") {
+    inner =
+      // Overhead pulley frame
+      '<path d="M74,142 L74,20 L132,20" fill="none" stroke="#525B64" stroke-width="4"/>' +
+      '<circle cx="122" cy="24" r="5" fill="#B87D3B"/>' +
+      // Seated person
+      '<circle cx="122" cy="64" r="8" fill="#F4F3EF"/>' +
+      '<line x1="122" y1="74" x2="122" y2="112" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M122,112 L98,112 L98,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      // Cable + moving bar & arms
+      '<g class="anim-latpull">' +
+        '<line x1="122" y1="24" x2="122" y2="42" stroke="#8C96A0" stroke-width="2"/>' +
+        '<line x1="94" y1="42" x2="150" y2="42" stroke="#B87D3B" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M122,76 L100,60 L98,42" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+        '<path d="M122,76 L144,60 L146,42" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "legcurl") {
+    inner =
+      // Seat & thigh pad
+      '<rect x="116" y="108" width="38" height="8" rx="3" fill="#525B64"/>' +
+      '<rect x="150" y="66" width="8" height="76" rx="3" fill="#525B64"/>' +
+      '<circle cx="140" cy="56" r="8" fill="#F4F3EF"/>' +
+      '<line x1="142" y1="68" x2="142" y2="106" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="142" y1="106" x2="114" y2="106" stroke="#F4F3EF" stroke-width="8" stroke-linecap="round"/>' +
+      // Moving lower leg lever
+      '<g class="anim-legcurl">' +
+        '<line x1="122" y1="112" x2="88" y2="116" stroke="#B87D3B" stroke-width="8" stroke-linecap="round"/>' +
+        '<circle cx="88" cy="116" r="5" fill="#F4F3EF"/>' +
+      '</g>';
+  } else if (type === "shoulderpress") {
+    inner =
+      '<rect x="136" y="56" width="8" height="86" rx="3" fill="#525B64"/>' +
+      '<circle cx="124" cy="54" r="8" fill="#F4F3EF"/>' +
+      '<line x1="126" y1="66" x2="126" y2="108" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M126,108 L100,108 L100,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-shoulderpress">' +
+        '<line x1="104" y1="62" x2="136" y2="62" stroke="#B87D3B" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M124,70 L108,74 L112,62" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "revfly" || type === "pecfly") {
+    var animCls = type === "revfly" ? "anim-revfly" : "anim-pecfly";
+    inner =
+      '<rect x="116" y="42" width="8" height="100" rx="3" fill="#525B64"/>' +
+      '<circle cx="120" cy="48" r="8" fill="#F4F3EF"/>' +
+      '<rect x="108" y="60" width="24" height="44" rx="8" fill="#F4F3EF"/>' +
+      '<rect x="108" y="106" width="10" height="34" rx="4" fill="#8C96A0"/>' +
+      '<rect x="122" y="106" width="10" height="34" rx="4" fill="#8C96A0"/>' +
+      '<g class="' + animCls + '">' +
+        '<path d="M108,68 L74,76 L74,56" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M132,68 L166,76 L166,56" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g>';
+  } else if (type === "bicep") {
+    inner =
+      '<path d="M108,142 L118,96 L142,112 L142,142" fill="none" stroke="#525B64" stroke-width="4"/>' +
+      '<circle cx="136" cy="56" r="8" fill="#F4F3EF"/>' +
+      '<line x1="136" y1="68" x2="136" y2="108" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="134" y1="74" x2="118" y2="96" stroke="#F4F3EF" stroke-width="7" stroke-linecap="round"/>' +
+      '<g class="anim-bicep">' +
+        '<line x1="118" y1="96" x2="90" y2="104" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="88" cy="104" r="5" fill="#F4F3EF"/>' +
+      '</g>';
+  } else if (type === "tripush") {
+    inner =
+      '<path d="M74,142 L74,22 L106,22" fill="none" stroke="#525B64" stroke-width="4"/>' +
+      '<circle cx="114" cy="44" r="8" fill="#F4F3EF"/>' +
+      '<line x1="114" y1="56" x2="114" y2="98" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="114" y1="98" x2="114" y2="140" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<line x1="112" y1="60" x2="112" y2="78" stroke="#F4F3EF" stroke-width="7" stroke-linecap="round"/>' +
+      '<g class="anim-tripush">' +
+        '<line x1="112" y1="76" x2="88" y2="72" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+        '<line x1="94" y1="22" x2="88" y2="72" stroke="#8C96A0" stroke-width="2"/>' +
+      '</g>';
+  } else if (type === "calf") {
+    inner =
+      '<rect x="94" y="132" width="44" height="10" rx="2" fill="#525B64"/>' +
+      '<g class="anim-calf">' +
+        '<circle cx="116" cy="36" r="8" fill="#F4F3EF"/>' +
+        '<line x1="116" y1="48" x2="116" y2="92" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+        '<line x1="116" y1="92" x2="116" y2="128" stroke="#B87D3B" stroke-width="8" stroke-linecap="round"/>' +
+        '<line x1="116" y1="128" x2="104" y2="132" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "hacksquat") {
+    inner =
+      '<line x1="168" y1="140" x2="116" y2="34" stroke="#525B64" stroke-width="5"/>' +
+      '<line x1="88" y1="140" x2="126" y2="122" stroke="#525B64" stroke-width="6"/>' +
+      '<g class="anim-hacksquat">' +
+        '<circle cx="122" cy="48" r="8" fill="#F4F3EF"/>' +
+        '<line x1="128" y1="58" x2="142" y2="92" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M142,92 L114,104 L106,130" fill="none" stroke="#B87D3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g>';
+  } else if (type === "row") {
+    inner =
+      '<rect x="108" y="64" width="8" height="44" rx="3" fill="#525B64"/>' +
+      '<circle cx="118" cy="48" r="8" fill="#F4F3EF"/>' +
+      '<line x1="120" y1="60" x2="124" y2="104" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M124,104 L102,104 L102,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-row">' +
+        '<path d="M118,68 L96,76 L80,72" fill="none" stroke="#B87D3B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<line x1="80" y1="62" x2="80" y2="82" stroke="#B87D3B" stroke-width="5" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "legext") {
+    inner =
+      '<rect x="114" y="106" width="38" height="8" rx="3" fill="#525B64"/>' +
+      '<rect x="148" y="64" width="8" height="78" rx="3" fill="#525B64"/>' +
+      '<circle cx="138" cy="54" r="8" fill="#F4F3EF"/>' +
+      '<line x1="140" y1="66" x2="140" y2="104" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="140" y1="104" x2="118" y2="104" stroke="#F4F3EF" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-legext">' +
+        '<line x1="122" y1="106" x2="118" y2="138" stroke="#B87D3B" stroke-width="8" stroke-linecap="round"/>' +
+        '<circle cx="118" cy="136" r="5" fill="#F4F3EF"/>' +
+      '</g>';
+  } else if (type === "latraise") {
+    inner =
+      '<circle cx="120" cy="46" r="8" fill="#F4F3EF"/>' +
+      '<rect x="108" y="58" width="24" height="44" rx="8" fill="#F4F3EF"/>' +
+      '<rect x="108" y="104" width="10" height="36" rx="4" fill="#8C96A0"/>' +
+      '<rect x="122" y="104" width="10" height="36" rx="4" fill="#8C96A0"/>' +
+      '<g class="anim-latraise">' +
+        '<path d="M108,66 L86,82 L82,98" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+      '</g>' +
+      '<path d="M132,66 L154,82 L158,98" fill="none" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>';
+  } else if (type === "hipabd" || type === "hipadd") {
+    var hCls = type === "hipabd" ? "anim-hipabd" : "anim-hipadd";
+    inner =
+      '<circle cx="120" cy="42" r="8" fill="#F4F3EF"/>' +
+      '<rect x="108" y="54" width="24" height="42" rx="8" fill="#F4F3EF"/>' +
+      '<g class="' + hCls + '">' +
+        '<path d="M112,96 L82,110 L82,138" fill="none" stroke="#B87D3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M128,96 L158,110 L158,138" fill="none" stroke="#B87D3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g>';
+  } else if (type === "crunch") {
+    inner =
+      '<rect x="108" y="108" width="38" height="8" rx="3" fill="#525B64"/>' +
+      '<path d="M114,108 L90,108 L90,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-crunch">' +
+        '<line x1="122" y1="106" x2="132" y2="66" stroke="#B87D3B" stroke-width="9" stroke-linecap="round"/>' +
+        '<circle cx="132" cy="54" r="8" fill="#F4F3EF"/>' +
+        '<path d="M130,68 L116,64 L126,54" fill="none" stroke="#F4F3EF" stroke-width="5" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "incline") {
+    inner =
+      '<line x1="158" y1="136" x2="132" y2="54" stroke="#525B64" stroke-width="6"/>' +
+      '<circle cx="128" cy="48" r="8" fill="#F4F3EF"/>' +
+      '<line x1="132" y1="60" x2="144" y2="104" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M144,104 L116,108 L116,140" fill="none" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-incline">' +
+        '<path d="M134,68 L116,64 L106,52" fill="none" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+        '<line x1="100" y1="44" x2="112" y2="58" stroke="#B87D3B" stroke-width="5" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "facepull") {
+    inner =
+      '<line x1="66" y1="22" x2="66" y2="142" stroke="#525B64" stroke-width="4"/>' +
+      '<circle cx="146" cy="46" r="8" fill="#F4F3EF"/>' +
+      '<line x1="146" y1="58" x2="146" y2="100" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="146" y1="100" x2="146" y2="140" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-facepull">' +
+        '<line x1="66" y1="52" x2="112" y2="52" stroke="#8C96A0" stroke-width="2"/>' +
+        '<path d="M144,62 L124,62 L112,52" fill="none" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+      '</g>';
+  } else if (type === "ohtri") {
+    inner =
+      '<line x1="158" y1="22" x2="158" y2="142" stroke="#525B64" stroke-width="4"/>' +
+      '<circle cx="116" cy="52" r="8" fill="#F4F3EF"/>' +
+      '<line x1="118" y1="64" x2="122" y2="104" stroke="#F4F3EF" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="122" y1="104" x2="122" y2="140" stroke="#8C96A0" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="anim-ohtri">' +
+        '<path d="M118,66 L108,42 L88,44" fill="none" stroke="#B87D3B" stroke-width="7" stroke-linecap="round"/>' +
+      '</g>';
+  }
+
+  return '<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="عرض متحرك للتمرين">' +
+    frame + inner +
+  '</svg>';
+}
+
+var YT_SHORTS_MAP = {
+  "Seated Leg Press": "https://www.youtube.com/shorts/IBcm6r04IHo",
+  "Seated Chest Press Machine": "https://www.youtube.com/shorts/XUQ8RxQWg9Q",
+  "Lat Pulldown": "https://www.youtube.com/shorts/bNmvKpJSWKM",
+  "Seated Leg Curl": "https://www.youtube.com/shorts/_lgE0gPvbik",
+  "Seated Shoulder Press Machine": "https://www.youtube.com/shorts/3_s40DZFGoI",
+  "Reverse Pec-Deck Fly": "https://www.youtube.com/shorts/7tgx6QHB0-A",
+  "Machine Biceps Curl": "https://www.youtube.com/shorts/Ie0RwCbffQk",
+  "Cable Rope Pushdown": "https://www.youtube.com/shorts/1FoWlRS2Edc",
+  "Seated / Leg Press Calf Raise": "https://www.youtube.com/shorts/DqT1h2_hQJ4",
+  "Hack Squat Machine": "https://www.youtube.com/shorts/Zgd6eFxPTxM",
+  "Chest-Supported Row Machine": "https://www.youtube.com/shorts/yrRHFZ3MDxA",
+  "Pec-Deck Chest Fly": "https://www.youtube.com/shorts/a9vQ_hwIksU",
+  "Leg Extension Machine": "https://www.youtube.com/shorts/YQsxt3P7zOI",
+  "Machine Lateral Raise": "https://www.youtube.com/shorts/Zi9nYtLsuz0",
+  "Seated Hip Abduction Machine": "https://www.youtube.com/shorts/tu4o4quPv2k",
+  "Seated Triceps Dip Machine": "https://www.youtube.com/shorts/2NOglxsG1wE",
+  "Cable Hammer Curl": "https://www.youtube.com/shorts/iy6c0HXv9ss",
+  "Seated Ab Crunch Machine": "https://www.youtube.com/shorts/-VyuBBeMElI",
+  "High-Foot Placement Leg Press": "https://www.youtube.com/shorts/EotSw18oR9w",
+  "Incline Chest Press Machine": "https://www.youtube.com/shorts/OMf2AnTRPUE",
+  "Close-Grip Neutral Lat Pulldown": "https://www.youtube.com/shorts/1PkjtyA8Y-o",
+  "Lying / Seated Leg Curl": "https://www.youtube.com/shorts/lGNeJsdqJwg",
+  "Cable Face Pull": "https://www.youtube.com/shorts/IeOqdw9WI90",
+  "Seated Hip Adduction Machine": "https://www.youtube.com/shorts/tu4o4quPv2k",
+  "Cable Bar Biceps Curl": "https://www.youtube.com/shorts/Hv9vkwHvFFU",
+  "Cable Overhead Rope Extension": "https://www.youtube.com/shorts/9Ark9S11uXw",
+  "Seated Calf Raise & Incline Plank": "https://www.youtube.com/shorts/cupSzv1lOmI"
+};
+
+function buildMotionNode(item) {
+  var pair = document.createElement("div");
+  pair.className = "motion-pair";
+  var parts = item.nm.split("\n");
+  var enName = (parts[1] || "").trim();
+
+  var animSlot = document.createElement("div");
+  animSlot.className = "motion-slot";
+  animSlot.innerHTML = buildMotionSVG(item.anim) + '<div class="slot-lbl">الحركة التوضيحية</div>';
+  pair.appendChild(animSlot);
+
+  var ytUrl = YT_SHORTS_MAP[enName];
+  if (ytUrl) {
+    var link = document.createElement("a");
+    link.className = "yt-shorts-btn";
+    link.href = ytUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "شاهد فيديو التمرين على يوتيوب: " + parts[0]);
+    link.innerHTML =
+      '<svg class="yt-icon" viewBox="0 0 44 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect width="44" height="32" rx="8" fill="#FF0033"/>' +
+        '<polygon points="18,10 18,22 29,16" fill="#FFFFFF"/>' +
+      '</svg>' +
+      '<span class="yt-title">شاهد الطريقة</span>' +
+      '<span class="yt-sub">YouTube Shorts ↗</span>';
+    pair.appendChild(link);
+  }
+
+  return pair;
+}
+
+function normNum(v) {
+  return String(v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[٫,]/g, ".");
+}
+
+var TAGS = {
+  A: { lower: [0, 3, 8],    compound: [0, 1, 2] },
+  B: { lower: [0, 3, 5, 8], compound: [0, 1] },
+  C: { lower: [0, 3, 5, 8], compound: [0, 1, 2] }
+};
+
+function refreshProgress() {
+  var total = 0, done = 0;
+  DATA.forEach(function (_, i) {
+    get(String(i)).s.forEach(function (v) { total++; done += v; });
+  });
+  document.getElementById("prog").textContent = ar(done) + " من " + ar(total) + " مجموعة";
+  document.getElementById("fill").style.width = (total ? done / total * 100 : 0) + "%";
+}
+
+var SETS = 3, KEY, st = {}, DATA = [], sess = "A", openDemos = {};
+try {
+  sess = (function(v) { return v === "B" || v === "C" ? v : "A"; })(localStorage.getItem("tamareen-beg-sess"));
+} catch (e) {}
+
+function load() {
+  DATA = SESSIONS[sess] || SESSIONS.A;
+  KEY = "tamareen-beg-v1-" + sess;
+  st = {};
+  try {
+    st = JSON.parse(localStorage.getItem(KEY) || "{}");
+  } catch (e) {
+    st = {};
+  }
+}
+load();
+
+function formatTimeNow() {
+  var d = new Date();
+  var hh = String(d.getHours()).padStart(2, "0");
+  var mm = String(d.getMinutes()).padStart(2, "0");
+  return ar(hh + ":" + mm);
+}
+
+function updateSaveUI(manual) {
+  var msg = manual ? "✓ تم الحفظ على الجهاز الساعة " + formatTimeNow() : "✓ محفوظ تلقائياً على الجهاز (" + formatTimeNow() + ")";
+  var hs = document.getElementById("hdrSave");
+  if (hs) hs.textContent = msg;
+  var bs = document.getElementById("bottomSaveStatus");
+  if (bs) {
+    bs.textContent = msg;
+    bs.className = "save-status ok";
+  }
+}
+
+function save(manual) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(st));
+    updateSaveUI(!!manual);
+  } catch (e) {
+    var hs = document.getElementById("hdrSave");
+    if (hs) hs.textContent = "تعذر الحفظ المحلي في هذا المتصفح";
+  }
+}
+
+function get(id) {
+  var r = st[id];
+  if (!r || typeof r !== "object") r = st[id] = {};
+  if (!Array.isArray(r.s) || r.s.length < SETS) {
+    var oldS = Array.isArray(r.s) ? r.s : [];
+    r.s = oldS.slice();
+    while (r.s.length < SETS) r.s.push(0);
+  }
+  var count = r.s.length;
+  if (!Array.isArray(r.w)) r.w = Array(count).fill(r.w || "");
+  while (r.w.length < count) r.w.push("");
+  if (!Array.isArray(r.u)) r.u = Array(count).fill("kg");
+  while (r.u.length < count) r.u.push("kg");
+  if (!Array.isArray(r.r)) r.r = Array(count).fill("");
+  while (r.r.length < count) r.r.push("");
+  return r;
+}
+
+function ar(n) {
+  return String(n).replace(/\d/g, function(d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+}
+
+var themeBtn = document.getElementById("themeBtn");
+function applyTheme(t) {
+  if (t === "dark" || t === "light") {
+    document.documentElement.setAttribute("data-theme", t);
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.hasAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  themeBtn.textContent = isDark ? "وضع نهاري" : "وضع ليلي";
+}
+try {
+  applyTheme(localStorage.getItem("tamareen-theme"));
+} catch (e) {
+  applyTheme(null);
+}
+themeBtn.onclick = function() {
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.hasAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = isDark ? "light" : "dark";
+  try {
+    localStorage.setItem("tamareen-theme", next);
+  } catch (e) {}
+  applyTheme(next);
+};
+
+var tabs = document.getElementById("tabs"), main = document.getElementById("main"), cur = -1;
+function mk(t, c, x) {
+  var e = document.createElement(t);
+  if (c) e.className = c;
+  if (x != null) e.textContent = x;
+  return e;
+}
+
+function render() {
+  tabs.innerHTML = "";
+  var sb = document.getElementById("sess");
+  sb.innerHTML = "";
+
+  [["A", "جلسة أ"], ["B", "جلسة ب"], ["C", "جلسة ج"]].forEach(function(p) {
+    var b = mk("button", p[0] === sess ? "on" : "", p[1]);
+    b.onclick = function() {
+      sess = p[0];
+      try { localStorage.setItem("tamareen-beg-sess", sess); } catch (e) {}
+      load();
+      cur = -1;
+      render();
+    };
+    sb.appendChild(b);
+  });
+
+  [["الكل", -1], ["المركبة", 0], ["العلوي", 1], ["السفلي", 2]].forEach(function(p) {
+    var b = mk("button", p[1] === cur ? "on" : "", p[0]);
+    b.onclick = function() {
+      cur = p[1];
+      render();
+    };
+    tabs.appendChild(b);
+  });
+
+  main.innerHTML = "";
+
+  var guide = mk("div", "guide-card");
+  guide.appendChild(mk("div", "guide-title", "إرشادات البداية والتدرّج الآمن"));
+  var ul = mk("ul", "guide-list");
+  [
+    "<strong>الإحماء (٥ دقائق):</strong> مشي خفيف أو دراجة ثابتة + مجموعتان بوزن خفيف جداً قبل التمرين الأول.",
+    "<strong>التدرّج في الوزن:</strong> ابدأ بوزن يسمح بأداء نظيف مع إبقاء تكرارين في الاحتياط؛ وعند إتمام الحد الأعلى للتكرارات في المجموعات الثلاث، زد الوزن بمقدار درجة واحدة.",
+    "<strong>الراحة والاستشفاء:</strong> ٩٠–١٢٠ ثانية للتمارين المركبة، و٦٠–٩٠ ثانية للعزل، مع يوم راحة على الأقل بين الجلسات ومشي ٢٠–٣٠ دقيقة في أيام الراحة."
+  ].forEach(function(html) {
+    var li = document.createElement("li");
+    li.innerHTML = html;
+    ul.appendChild(li);
+  });
+  guide.appendChild(ul);
+  main.appendChild(guide);
+
+  var total = 0, done = 0;
+  DATA.forEach(function(item, idx) {
+    var s = get(String(idx)).s;
+    total += s.length;
+    s.forEach(function(v) { done += v; });
+
+    var isLower = TAGS[sess].lower.indexOf(idx) !== -1;
+    var isCompound = TAGS[sess].compound.indexOf(idx) !== -1;
+    if (cur === 0 && !isCompound) return;
+    if (cur === 1 && isLower) return;
+    if (cur === 2 && !isLower) return;
+
+    var r = get(String(idx));
+    var completedSets = r.s.reduce(function(acc, v) { return acc + v; }, 0);
+    var demoKey = sess + "-" + idx;
+    var isDemoOpen = openDemos[demoKey] === true; // collapsed by default: faster load, less battery
+
+    var h = mk("h2", "", item.g);
+    var counter = mk("small", "", ar(completedSets) + " / " + ar(r.s.length));
+    h.appendChild(counter);
+    main.appendChild(h);
+
+    var box = mk("div", "ex" + (r.s.every(Boolean) ? " ok" : ""));
+    var top = mk("div", "top"), l = mk("div");
+
+    var badgeRow = mk("div", "badge-row");
+    badgeRow.appendChild(mk("span", "order-num", ar(idx + 1)));
+    badgeRow.appendChild(mk("span", "eq-tag", item.eq));
+    l.appendChild(badgeRow);
+
+    var parts = item.nm.split("\n");
+    l.appendChild(mk("div", "nm-ar", parts[0]));
+    if (parts[1]) l.appendChild(mk("div", "nm-en", parts[1]));
+    top.appendChild(l);
+    top.appendChild(mk("div", "reps", ar(SETS) + " × " + ar(item.reps)));
+    box.appendChild(top);
+
+    var panel = mk("div", "demo-panel");
+    var grid = mk("div", "demo-grid");
+    var motionBox = mk("div", "motion-box");
+    motionBox.appendChild(buildMotionNode(item));
+    grid.appendChild(motionBox);
+    var anatomyBox = mk("div", "anatomy-box");
+    anatomyBox.innerHTML = buildAnatomySVG(item.view, item.primary, item.secondary);
+    grid.appendChild(anatomyBox);
+    panel.appendChild(grid);
+    var mFooter = mk("div", "muscle-footer");
+    mFooter.appendChild(mk("span", "m-chip-p", "أساسي: " + item.primaryLabel));
+    if (item.secondaryLabel) mFooter.appendChild(mk("span", "m-chip-s", "مساعد: " + item.secondaryLabel));
+    panel.appendChild(mFooter);
+    box.appendChild(panel);
+
+    box.appendChild(mk("div", "cap", item.cap));
+
+    var mUnit = (r.u && r.u[0] === "lbs") ? "lbs" : "kg";
+    var uRow = mk("div", "machine-unit-row");
+    uRow.appendChild(mk("span", "", "وحدة الوزن لهذا الجهاز:"));
+    var uSeg = mk("div", "unit-seg");
+    var btnKg = mk("button", mUnit === "kg" ? "on" : "", "كجم (kg)");
+    btnKg.type = "button";
+    var btnLbs = mk("button", mUnit === "lbs" ? "on" : "", "رطل (lbs)");
+    btnLbs.type = "button";
+    uSeg.appendChild(btnKg);
+    uSeg.appendChild(btnLbs);
+    uRow.appendChild(uSeg);
+    box.appendChild(uRow);
+
+    var sets = mk("div", "sets-grid");
+    var unitLabels = [];
+
+    function setMachineUnit(nextUnit) {
+      r.u = r.s.map(function () { return nextUnit; });
+      btnKg.classList.toggle("on", nextUnit === "kg");
+      btnLbs.classList.toggle("on", nextUnit === "lbs");
+      var txt = nextUnit === "lbs" ? "رطل" : "كجم";
+      unitLabels.forEach(function (el) { el.textContent = "الوزن (" + txt + ")"; });
+      save();
+    }
+    btnKg.onclick = function () { setMachineUnit("kg"); };
+    btnLbs.onclick = function () { setMachineUnit("lbs"); };
+
+    r.s.forEach(function(v, si) {
+      var col = mk("div", "set-col" + (v ? " on" : ""));
+      var b = mk("button", "set-col-btn" + (v ? " on" : ""), (v ? "✓ " : "") + "مجموعة " + ar(si + 1));
+      b.type = "button";
+      b.setAttribute("aria-pressed", !!v);
+      b.onclick = function() {
+        r.s[si] = r.s[si] ? 0 : 1;
+        var doneSet = !!r.s[si];
+        b.classList.toggle("on", doneSet);
+        b.textContent = (doneSet ? "✓ " : "") + "مجموعة " + ar(si + 1);
+        b.setAttribute("aria-pressed", doneSet);
+        col.classList.toggle("on", doneSet);
+        box.classList.toggle("ok", r.s.every(Boolean));
+        counter.textContent = ar(r.s.reduce(function (a, x) { return a + x; }, 0)) + " / " + ar(r.s.length);
+        save();
+        refreshProgress();
+      };
+      col.appendChild(b);
+
+      var wLbl = mk("div", "set-col-lbl", "الوزن (" + (mUnit === "lbs" ? "رطل" : "كجم") + ")");
+      unitLabels.push(wLbl);
+      col.appendChild(wLbl);
+
+      var k = mk("input");
+      k.type = "text";
+      k.inputMode = "decimal";
+      k.placeholder = "0";
+      k.setAttribute("aria-label", "وزن المجموعة " + (si + 1));
+      k.value = r.w[si];
+      k.oninput = function() { r.w[si] = normNum(k.value); save(); };
+      col.appendChild(k);
+
+      col.appendChild(mk("div", "set-col-lbl", "التكرار (" + item.reps + ")"));
+      var repIn = mk("input");
+      repIn.type = "text";
+      repIn.inputMode = "numeric";
+      repIn.placeholder = item.reps;
+      repIn.setAttribute("aria-label", "تكرارات المجموعة " + (si + 1));
+      repIn.value = r.r[si];
+      repIn.oninput = function() { r.r[si] = normNum(repIn.value); save(); };
+      col.appendChild(repIn);
+
+      sets.appendChild(col);
+    });
+    box.appendChild(sets);
+
+    var setActions = mk("div", "set-actions");
+    var addSetBtn = mk("button", "add-set-btn", "+ إضافة مجموعة");
+    addSetBtn.type = "button";
+    addSetBtn.onclick = function() {
+      r.s.push(0);
+      r.w.push(r.w[r.w.length - 1] || "");
+      r.u.push(r.u[0] || "kg");
+      r.r.push("");
+      save();
+      render();
+    };
+    setActions.appendChild(addSetBtn);
+    if (r.s.length > SETS) {
+      var remSetBtn = mk("button", "add-set-btn", "− حذف الأخيرة");
+      remSetBtn.type = "button";
+      remSetBtn.onclick = function() {
+        if (r.s.length <= SETS) return;
+        r.s.pop(); r.w.pop(); r.u.pop(); r.r.pop();
+        save();
+        render();
+      };
+      setActions.appendChild(remSetBtn);
+    }
+    box.appendChild(setActions);
+    main.appendChild(box);
+  });
+
+  refreshProgress();
+
+  var saveBar = mk("div", "save-bar");
+  var saveBtn = mk("button", "save-btn", "حفظ الجلسة على الجهاز");
+  saveBtn.type = "button";
+  var saveStatus = mk("span", "save-status", "يتم الحفظ تلقائياً على هذا الجهاز");
+  saveStatus.id = "bottomSaveStatus";
+  saveBtn.onclick = function() { save(true); };
+  saveBar.appendChild(saveBtn);
+  saveBar.appendChild(saveStatus);
+  main.appendChild(saveBar);
+
+  var rs = mk("button", "rst", "تصفير الجلسة");
+  var rsArmed = false, rsTimer = null;
+  rs.onclick = function() {
+    if (!rsArmed) {
+      rsArmed = true;
+      rs.textContent = "اضغط مرة أخرى لتأكيد تصفير الجلسة";
+      rsTimer = setTimeout(function() {
+        rsArmed = false;
+        rs.textContent = "تصفير الجلسة";
+      }, 3000);
+      return;
+    }
+    clearTimeout(rsTimer);
+    Object.keys(st).forEach(function(k) { st[k].s = Array(st[k].s ? st[k].s.length : SETS).fill(0); });
+    save();
+    render();
+  };
+  main.appendChild(rs);
+}
+render();
+</script>
+</body>
+</html>
